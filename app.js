@@ -42,7 +42,7 @@ function notice(msg){
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('up'),3000)
 }
 const external=(url,txt,cls='link')=>`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${txt}${icon('external',16)}</a>`;
-const bookButton=(label=t('Book a consultation','পরামর্শের অনুরোধ করুন'),cls='btn primary')=>`<button class="${cls}" data-act="contact">${label}${icon('arrow')}</button>`;
+const bookButton=(label=t('Book a consultation','পরামর্শ নিন'),cls='btn primary')=>`<button class="${cls}" data-act="contact">${label}${icon('arrow')}</button>`;
 const wa=(msg)=>'https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponent(msg);
 const chat=()=>wa(t('Hello Thames Padma Education, I would like to discuss studying in the UK from Bangladesh.','আসসালামু আলাইকুম। বাংলাদেশ থেকে যুক্তরাজ্যে পড়াশোনার বিষয়ে জানতে চাই।'));
 const chatButton=()=>`<a class="btn whatsapp" href="${chat()}" target="_blank" rel="noopener noreferrer">${icon('wa',22)}${t('WhatsApp us','হোয়াটসঅ্যাপ')}</a>`;
@@ -67,7 +67,7 @@ function footer(){
  <div class="bottom"><span>© ${new Date().getFullYear()} Thames Padma Education</span><button data-act="privacy">${t('Privacy & disclosures','গোপনীয়তা ও ঘোষণা')}</button></div></div>`
 }
 function finder(f={}) {
- const sel=(key,symbol,label,obj,base)=>`<div class="pick">${icon(symbol,26)}<div><label for="filter-${key}">${label}</label><select name="${key}" id="filter-${key}">${options(obj,f[key],base)}</select></div>${icon('down',17)}</div>`;
+ const sel=(key,symbol,label,obj,base)=>`<div class="pick">${icon(symbol,26)}<div><label for="filter-${key}">${label}</label><span class="choice" aria-hidden="true">${esc(Array.isArray(obj[f[key]])?t(...obj[f[key]]):obj[f[key]]||base)}</span><select name="${key}" id="filter-${key}">${options(obj,f[key],base)}</select></div>${icon('down',17)}</div>`;
  return `<form class="finder" id="finder" aria-label="${t('Course finder','কোর্স অনুসন্ধান')}">
  ${sel('level','grad',t('Study level','শিক্ষার স্তর'),levels,t('All levels','সব স্তর'))}
  ${sel('subject','book',t('Subject area','বিষয়'),subjects,t('All subjects','সব বিষয়'))}
@@ -163,7 +163,7 @@ function universityBox(list){
  ${list.map(c=>courseLine(c)).join('')}<div class="unifoot">${external(c.entry,t('Entry requirements','ভর্তির যোগ্যতা'))}</div></article>`
 }
 function coursePage(){
- return heading(t('Course finder','কোর্স অনুসন্ধান'),t('Explore UK courses','যুক্তরাজ্যের কোর্স খুঁজুন'),t('Browse 40 selected courses at 10 universities. Open a course to check current tuition, entry criteria and available start dates.','১০টি বিশ্ববিদ্যালয়ের ৪০টি নির্বাচিত কোর্স দেখুন। বর্তমান ফি, যোগ্যতা ও শুরুর তারিখের জন্য কোর্সের লিঙ্ক খুলুন।'))+
+ return heading(t('Course finder','কোর্স অনুসন্ধান'),t('Explore UK courses','যুক্তরাজ্যের কোর্স খুঁজুন'),t('Browse 42 selected courses at 10 universities. Open a course to check current tuition, entry criteria and available start dates.','১০টি বিশ্ববিদ্যালয়ের ৪২টি নির্বাচিত কোর্স দেখুন। বর্তমান ফি, যোগ্যতা ও শুরুর তারিখের জন্য কোর্সের লিঙ্ক খুলুন।'))+
  `<div class="wrap section results">${finder(filter)}
  <div class="searchline"><label class="keyword">${icon('search',18)}<input type="search" aria-label="${t('Search by course or university','কোর্স বা বিশ্ববিদ্যালয় খুঁজুন')}" placeholder="${t('Course or university name','কোর্স বা বিশ্ববিদ্যালয়ের নাম')}" id="keyword" maxlength="80"></label>
  <button class="link" data-act="clearFilters">${t('Reset filters','ফিল্টার মুছুন')}</button><a class="link right" href="#plan">${icon('heart',17)}<span id="shortlink">${savedLabel()}</span></a></div>
@@ -220,7 +220,7 @@ function recommended(p){
  const matches=match(courses,p);
  return `<div class="pills">${[nameOf(levels,p.level),nameOf(subjects,p.subject),nameOf(years,p.year)].map(n=>`<span class="pill">${n}</span>`).join('')}</div>
  <ul class="tips">${advice.map(s=>`<li>${s}</li>`).join('')}</ul>
- <div class="actions"><a class="btn small primary" href="#courses?level=${p.level}&amp;subject=${p.subject}">${t('Explore','দেখুন')} ${count(matches.length)} ${t('courses','টি কোর্স')}${icon('arrow',17)}</a>
+ <div class="actions"><a class="btn small primary" href="#courses?level=${p.level}&amp;subject=${p.subject}">${t('Explore','দেখুন')} ${count(matches.length)} ${t(matches.length===1?'course':'courses','টি কোর্স')}${icon('arrow',17)}</a>
  ${external(p.level==='ug'?off.ucas:off.pg,p.level==='ug'?'UCAS':'Study UK')}</div>`
 }
 const progressTxt=()=>count(done.length)+t(' of 7 complete',' / ৭ সম্পন্ন');
@@ -393,9 +393,10 @@ document.addEventListener('click',async e=>{
  case 'mobile':menu('mobile',$('#mobile').hidden);break;
  case 'lang':{
  const costValues=$('#costs')?new FormData($('#costs')):null;
- const q=$('#keyword')?.value,sort=$('#sort')?.value;
+ const q=$('#keyword')?.value,sort=$('#sort')?.value,settings=$('#finder')?new FormData($('#finder')):null;
  bn=!bn;persist();route(false);
  if(costValues){for(const [k,v] of costValues)$('#costs').elements.namedItem(k).value=v;updateCost()}
+ if(settings&&$('#finder'))for(const [k,v] of settings){const el=$('#finder').elements.namedItem(k);el.value=v;el.parentElement.querySelector('.choice').textContent=el.selectedOptions[0].textContent}
  if(q!==undefined){$('#keyword').value=q;$('#sort').value=sort;listCourses()}
  break}
  case 'close':pop.close();break;
@@ -420,7 +421,10 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target;
- if(f.id==='finder')go(find());
+ if(f.id==='finder'){
+   if(view==='courses'){listCourses();$('#qty').scrollIntoView({block:'start'})}
+   else go(find())
+ }
  if(f.id==='assessment'){
  const data=Object.fromEntries(new FormData(f));if(JSON.stringify(data)!==JSON.stringify(profile))done=[];
  profile=data;persist();pop.close();go('plan')
@@ -433,6 +437,7 @@ document.addEventListener('change',e=>{
  done=done.filter(x=>x!==i);if(el.checked)done.push(i);persist();$('#progressLabel').textContent=progressTxt();$('progress').value=done.length;
  if(!canSave)notice(t('Kept for this visit only','শুধু এইবার থাকবে'))
  }
+ if(el.closest('#finder')&&el.selectedOptions)el.parentElement.querySelector('.choice').textContent=el.selectedOptions[0].textContent;
  if(view==='courses'&&el.closest('#finder')){
  history.replaceState(null,'','#'+find());listCourses()
  }
@@ -446,7 +451,7 @@ document.addEventListener('input',e=>{
  if(e.target.hasAttribute('data-fee')){
  const inputs=$$('[data-fee]'),valid=inputs.filter(el=>el.value!==''&&el.validity.valid);
  const least=Math.min(...valid.map(el=>+el.value));
- for(const el of inputs)el.nextElementSibling.textContent=!valid.includes(el)||valid.length<2?'':+el.value===least?t('Lowest entered tuition','সর্বনিম্ন ফি'):'+'+gbp(+el.value-least)+t(' per year',' বছরে')
+ for(const el of inputs)el.closest(".comp").querySelector(".cmpout").textContent=!valid.includes(el)||valid.length<2?'':+el.value===least?t('Lowest entered tuition','সর্বনিম্ন ফি'):'+'+gbp(+el.value-least)+t(' per year',' বছরে')
  }
 });
 document.addEventListener('reset',()=>setTimeout(()=>{if($('#costs'))updateCost()},0));

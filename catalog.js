@@ -115,6 +115,14 @@ const universities = [
         "level": "pg",
         "subject": "b",
         "link": "https://www.gre.ac.uk/postgraduate-courses/bus/intbus/2027"
+      },
+      {
+        "id": "u2c4",
+        "name": "Public Health",
+        "award": "BSc",
+        "level": "ug",
+        "subject": "h",
+        "link": "https://www.gre.ac.uk/undergraduate-courses/eduhea/public-health-bsc-hons/2027"
       }
     ]
   },
@@ -154,6 +162,14 @@ const universities = [
         "level": "pg",
         "subject": "d",
         "link": "https://www.bristol.ac.uk/education/study/postgraduate/msc-education/"
+      },
+      {
+        "id": "u3c4",
+        "name": "Education Studies",
+        "award": "BSc",
+        "level": "ug",
+        "subject": "d",
+        "link": "https://www.bristol.ac.uk/study/undergraduate/2027/education/bsc-education-studies/"
       }
     ]
   },
@@ -398,7 +414,7 @@ const funding = [
     "pg",
     "British Council · Bangladesh",
     "For eligible one-year taught postgraduate courses at participating universities. Check the subject list for each award.",
-    "অংশগ্রহণকারী বিশ্ববিদ্যালয়ের নির্দিষ্ট এক বছরের টট মাস্টার্স কোর্সের জন্য। বৃত্তি অনুযায়ী বিষয়ের তালিকা দেখুন।",
+    "অংশগ্রহণকারী বিশ্ববিদ্যালয়ের নির্দিষ্ট এক বছরের পাঠভিত্তিক মাস্টার্স কোর্সের জন্য। বৃত্তি অনুযায়ী বিষয়ের তালিকা দেখুন।",
     "At least £10,000 towards tuition for 2027–28. Deadlines vary.",
     "২০২৭–২৮ শিক্ষাবর্ষে টিউশন ফি বাবদ অন্তত £১০,০০০। সময়সীমা বিশ্ববিদ্যালয়ভেদে আলাদা।",
     "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/bangladesh"

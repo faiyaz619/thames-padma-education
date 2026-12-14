@@ -86,8 +86,11 @@ nav>a[aria-current]::after{content:'';position:absolute;left:0;right:0;bottom:17
 .pick label{font-size:15px;color:var(--ink);font-weight:700;line-height:1.4;white-space:nowrap}
 .pick>.i-down{color:#607184}
 .pick select{display:block;font-size:14.5px;border:0;padding:0;line-height:1.4;color:#61758a;background:white;appearance:none;width:100%;text-overflow:ellipsis;outline:none}
-.pick select::after{content:''}.pick:focus-within{outline:2px solid #16a49a;border-radius:8px}
-.pick:hover label{color:var(--teal)}.pick:has(select option:checked:not([value=""])) select{color:var(--deep);font-weight:600}
+.pick .choice{font-size:14.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#546c82;min-width:0}
+.pick select{position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:pointer;z-index:1;font-size:16px}
+.pick>div{grid-template-columns:minmax(0,1fr)}
+.pick:focus-within{outline:2px solid #16a49a;border-radius:8px}
+.pick:hover label{color:var(--teal)}.pick:has(select option:checked:not([value=""])) .choice{color:var(--deep);font-weight:600}
 .pick{cursor:pointer}
 .finder>.btn{border-radius:11px;padding-inline:clamp(22px,2.2vw,37px);min-height:58px}
 .section{padding-top:78px;padding-bottom:85px}
@@ -284,7 +287,7 @@ dialog[open]{animation:appear .19s ease-out}
  .intro{width:57%}.hero .actions{margin-top:22px}.hero .btn{min-height:49px;font-size:14.5px;padding:12px 15px;gap:8px}
  .route{font-size:13px}
  .finder{min-height:96px;padding:18px 18px 18px 0;border-radius:15px;grid-template-columns:repeat(3,minmax(0,1fr)) auto}
- .pick{gap:10px;padding:0 16px}.pick>svg:first-child{width:22px;height:22px}.pick label{font-size:14px}.pick select{font-size:14px}
+ .pick{gap:10px;padding:0 16px}.pick>svg:first-child{width:22px;height:22px}.pick label{font-size:14px}.pick .choice{font-size:14px}
  .finder>.btn{min-height:51px;padding:12px 19px;font-size:15px}
  .searchHome{margin-top:-42px}
  .cards{grid-template-columns:1fr 1fr;gap:19px}.service{padding:25px}
@@ -330,7 +333,7 @@ dialog[open]{animation:appear .19s ease-out}
  .pick{padding:0 12px;height:auto;gap:8px}
  .pick:first-child,.pick:nth-child(3){padding-left:0;border-left:0}.pick:nth-child(2){padding-right:0}
  .pick>div{gap:3px}.pick>svg.i-down{width:14px}
- .picker select{font-size:14px}
+ .pick .choice{font-size:14px}
  .finder>.btn{font-size:14px;min-height:48px;gap:7px;padding:12px}
  .finder>.btn .ico{width:18px}
  .section,.searchHome+.section,.toolsection{padding-block:48px}
@@ -381,7 +384,7 @@ dialog[open]{animation:appear .19s ease-out}
  .hero .actions{gap:9px}.hero .btn{font-size:13.5px;gap:6px;padding:10px 14px;min-height:47px}
  .hero .btn .ico{width:18px}
  .scenery{aspect-ratio:1.49;margin-top:6px}.searchHome{margin-top:-30px}
- .finder{padding:16px;gap:17px 0}.pick{min-width:0}.pick label{font-size:13.5px}.pick select{font-size:13px}.pick>svg:first-child{display:none}
+ .finder{padding:16px;gap:17px 0}.pick{min-width:0}.pick label{font-size:13.5px}.pick .choice{font-size:13px}.pick>svg:first-child{display:none}
  .pick .i-down{width:15px}.finder>.btn{min-height:45px;font-size:13.5px;padding-inline:4px;gap:6px}
  .finder>.btn .ico{width:16px}
  .searchHome+.section,.section,.toolsection{padding-block:40px}
@@ -409,6 +412,11 @@ dialog[open]{animation:appear .19s ease-out}
  .chip{flex:auto;text-align:center}
  .costs .fields{grid-template-columns:1fr}
 }
+@media(max-width:430px){
+  .myplan{position:relative}.myplan #pcount{position:absolute;right:-4px;top:-8px;font-size:10px;padding:2px 5px;border:1px solid white;background:#ffe3a6}
+  .btn.myplan .ico{display:none}.tools{gap:10px}
+}
+@media(max-width:350px){.headrow .brand span{font-size:14px}.headrow .brand small{letter-spacing:2.4px}.tools{gap:7px}.btn.myplan{padding-inline:8px;font-size:12px}.hero h1{font-size:10vw}.finder>.btn{font-size:12.5px}.pick label{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
  :root{--pad:0px;--bar:0px;color:#111}
